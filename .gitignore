@@ -1,0 +1,10 @@
+node_modules
+.env
+tmp.txt
+dist
+data/memory/*
+data/personas/*
+data/tts/*
+data/state/*
+/*.txt
+md

@@ -1,0 +1,47 @@
+import { ChatInputCommandInteraction, MessageFlags } from 'discord.js';
+
+export async function handleHelp(interaction: ChatInputCommandInteraction) {
+  const text = [
+    'Pedrito – Guía rápida:',
+    '',
+    'Uso básico:',
+    '- /connect: Une al bot a tu canal de voz actual.',
+    '- /leave: Desconecta al bot del canal de voz.',
+    '',
+    'Habla y turnos:',
+    '- Captura tras silencio (~400 ms). No procesa clips demasiado cortos o ruido.',
+    '- Solo 1 turno a la vez por servidor; si alguien habla mientras responde, se ignora.',
+    '',
+    'Wake-word (activar por nombre/apodos):',
+    '- Llama al bot por su nombre o apodos para dirigirle (p. ej., "pedrito ...").',
+    '- Puede ser obligatorio según configuración (REQUIRE_WAKE_WORD) o persona activa.',
+    '',
+    'Comandos de voz:',
+    '- Silenciar: "cállate", "callate un rato (nombre)", "callate un ratito", "silencio", "shh".',
+    '  · Se silencia por defecto 120 s (ajustable por .env).',
+    '- Desilenciar: "habla", "puedes hablar", "sigue", "continua", "continua por favor", "desmuteate", "desmutearte", "ya puedes hablar".',
+    '',
+    'Personas (/persona):',
+    '- get: Muestra la persona actual (si es privada, oculta detalles a otros).',
+  '- edit: Cambia campos y verbosidad (low|mid|high). Solo su creador puede cambiar la privacidad.',
+    '- list: Lista personas guardadas.',
+    '- save: Guarda la persona actual con un nombre.',
+  '- use: Carga una persona guardada.',
+  '- create: Crea y activa una persona (elige verbosidad y puede marcarse privada).',
+    '',
+    'Memoria (/memory):',
+    '- get: Muestra el resumen de la conversación.',
+    '- clear: Borra el resumen.',
+    '',
+    'Voz TTS (/voice):',
+    '- guide: Enlace a voces disponibles de Azure.',
+    '- get: Ver preferencias TTS actuales.',
+    '- set: Cambia voz/idioma/estilo (reinicia el sintetizador para aplicar cambios).',
+    '',
+    'Notas:',
+    '- Se filtran mensajes muy cortos o muletillas si no van dirigidos explícitamente.',
+    '- Si el TTS en streaming falla, hay fallback automático a audio en búfer.',
+  ].join('\n');
+  return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+}
+
